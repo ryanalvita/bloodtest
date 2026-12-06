@@ -12,14 +12,14 @@ function Card({ marker, entries, ranges }: { marker: Marker; entries: Entry[]; r
     return (
       <div className="rounded-2xl border border-line bg-card p-5">
         <h3 className="text-base font-semibold text-muted">{info.label}</h3>
-        <p className="mt-2 text-muted">No readings yet</p>
+        <p className="mt-2 text-muted">No logs yet</p>
       </div>
     );
   }
   const value = latest[marker]!;
   const status = statusFor(marker, value, ranges, latest.context);
   const diff = previous ? value - previous[marker]! : null;
-  const diffText = diff === null ? null : diff === 0 ? "Same as the previous reading" : `${diff > 0 ? "+" : "−"}${formatValue(marker, Math.abs(diff))} since the previous reading`;
+  const diffText = diff === null ? null : diff === 0 ? "Same as the previous log" : `${diff > 0 ? "+" : "−"}${formatValue(marker, Math.abs(diff))} since the previous log`;
   return (
     <div className="rounded-2xl border border-line bg-card p-5">
       <h3 className="text-base font-semibold text-muted">{info.label}</h3>
@@ -33,7 +33,7 @@ function Card({ marker, entries, ranges }: { marker: Marker; entries: Entry[]; r
             <span aria-hidden="true">{STATUS_SYMBOL[status]}</span> {STATUS_TEXT[status]}
           </>
         ) : (
-          <span className="font-normal text-muted">{marker === "glucose" ? "Mark a reading as Fasting to compare" : ""}</span>
+          <span className="font-normal text-muted">{marker === "glucose" ? "Mark a log as Fasting to compare" : ""}</span>
         )}
       </p>
       <p className="mt-1 text-sm text-muted">

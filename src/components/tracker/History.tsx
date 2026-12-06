@@ -55,7 +55,7 @@ export default function History({ entries, onEdit, onDelete }: Props) {
       </ul>
       {list.length > SHOWN && (
         <button type="button" onClick={() => setAll(!all)} className="mt-3 min-h-11 cursor-pointer font-semibold text-accent-text">
-          {all ? "Show fewer" : `Show all ${list.length} readings`}
+          {all ? "Show fewer" : `Show all ${list.length} logs`}
         </button>
       )}
     </section>

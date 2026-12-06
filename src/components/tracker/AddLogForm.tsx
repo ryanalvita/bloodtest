@@ -20,7 +20,7 @@ type Texts = Record<Marker, string>;
 const EMPTY: Texts = { glucose: "", cholesterol: "", uricAcid: "" };
 
 interface Props {
-  /** Set when editing an existing reading. */
+  /** Set when editing an existing log. */
   editing: Entry | null;
   onSave: (entry: Entry) => void;
   onCancel: () => void;
@@ -29,7 +29,7 @@ interface Props {
 const fieldClass =
   "h-14 w-full rounded-xl border border-line-strong bg-bg px-4 pr-20 text-xl text-ink focus:outline-none focus:ring-2 focus:ring-accent";
 
-export default function AddReadingForm({ editing, onSave, onCancel }: Props) {
+export default function AddLogForm({ editing, onSave, onCancel }: Props) {
   const [texts, setTexts] = useState<Texts>(EMPTY);
   const [context, setContext] = useState<Context | undefined>(undefined);
   const [when, setWhen] = useState(() => toLocalInput(Date.now()));
@@ -39,7 +39,7 @@ export default function AddReadingForm({ editing, onSave, onCancel }: Props) {
   const [saved, setSaved] = useState("");
   const firstField = useRef<HTMLInputElement>(null);
 
-  // Load the reading being edited, or reset to a fresh form.
+  // Load the log being edited, or reset to a fresh form.
   useEffect(() => {
     setErrors({});
     if (editing) {
@@ -79,7 +79,7 @@ export default function AddReadingForm({ editing, onSave, onCancel }: Props) {
     if (Number.isNaN(ts)) next.when = "Choose a date and time";
     else if (ts > Date.now() + 5 * 60 * 1000) next.when = "The time is in the future";
     if (!next.glucose && !next.cholesterol && !next.uricAcid && !hasAnyValue(values as Entry)) {
-      next.form = "Enter at least one reading";
+      next.form = "Enter at least one value";
     }
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -88,7 +88,7 @@ export default function AddReadingForm({ editing, onSave, onCancel }: Props) {
     if (values.glucose !== undefined && context) entry.context = context;
     if (note.trim()) entry.note = note.trim().slice(0, 500);
     onSave(entry);
-    setSaved(editing ? "Reading updated." : "Saved. Add another or scroll down to see your results.");
+    setSaved(editing ? "Log updated." : "Log saved. Add another or scroll down to see your results.");
     reset();
     if (!editing) firstField.current?.focus();
   }
@@ -96,7 +96,7 @@ export default function AddReadingForm({ editing, onSave, onCancel }: Props) {
   return (
     <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-card p-5 md:p-7" aria-labelledby="add-title">
       <h2 id="add-title" className="mb-1 text-2xl font-bold">
-        {editing ? "Edit reading" : "Add a reading"}
+        {editing ? "Edit log" : "Add a log"}
       </h2>
       <p className="mb-5 text-muted">Fill in what you measured. Leave the rest empty.</p>
 
@@ -202,7 +202,7 @@ export default function AddReadingForm({ editing, onSave, onCancel }: Props) {
 
       <div className="mt-6 flex flex-col gap-3">
         <button type="submit" className="btn btn-primary min-h-14 w-full text-lg">
-          {editing ? "Update reading" : "Save reading"}
+          {editing ? "Update log" : "Save log"}
         </button>
         {editing && (
           <button

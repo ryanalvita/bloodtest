@@ -1,4 +1,4 @@
-// All readings are in mg/dL, the unit that home glucose, cholesterol and uric acid meters show.
+// All values are in mg/dL, the unit that home glucose, cholesterol and uric acid meters show.
 
 export type Marker = "glucose" | "cholesterol" | "uricAcid";
 

@@ -22,7 +22,7 @@ export const DEFAULT_RANGES: Ranges = {
 
 export const RANGE_NOTES: Record<Marker, { text: string; source: string; url: string }> = {
   glucose: {
-    text: "Fasting readings only: under 100 mg/dL is normal, 100 to 125 is the prediabetes range and 126 or more is the diabetes range.",
+    text: "Fasting results only: under 100 mg/dL is normal, 100 to 125 is the prediabetes range and 126 or more is the diabetes range.",
     source: "American Diabetes Association, via Mayo Clinic",
     url: "https://www.mayoclinic.org/diseases-conditions/prediabetes/diagnosis-treatment/drc-20355284",
   },
@@ -38,7 +38,7 @@ export const RANGE_NOTES: Record<Marker, { text: string; source: string; url: st
   },
 };
 
-/** Whether a range applies to this reading. Glucose ranges are for fasting readings. */
+/** Whether a range applies to this log. Glucose ranges are for fasting logs. */
 export function rangeApplies(marker: Marker, context: Context | undefined): boolean {
   return marker !== "glucose" || context === "fasting";
 }

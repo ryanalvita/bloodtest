@@ -26,7 +26,7 @@ export default function DataTools({ entries, onDeleteAll }: Props) {
         Your data
       </h2>
       <p className="mt-2 text-muted">
-        Readings are saved only in this browser on this device. Clearing the browser data deletes them, so download a copy now and then.
+        Logs are saved only in this browser on this device. Clearing the browser data deletes them, so download a copy now and then.
       </p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={download} disabled={entries.length === 0} className="btn btn-primary min-h-12 flex-1 disabled:opacity-40">
@@ -44,7 +44,7 @@ export default function DataTools({ entries, onDeleteAll }: Props) {
           onBlur={() => setConfirming(false)}
           className="btn btn-ghost min-h-12 flex-1 disabled:opacity-40"
         >
-          {confirming ? "Tap again to delete everything" : "Delete all readings"}
+          {confirming ? "Tap again to delete everything" : "Delete all logs"}
         </button>
       </div>
     </section>

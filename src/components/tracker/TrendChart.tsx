@@ -37,7 +37,7 @@ export default function TrendChart({ marker, entries, ranges }: Props) {
     return (
       <section className="rounded-2xl border border-line bg-card p-5">
         <h3 className="text-lg font-bold">{info.label}</h3>
-        <p className="mt-2 text-muted">No {info.label.toLowerCase()} readings in this period.</p>
+        <p className="mt-2 text-muted">No {info.label.toLowerCase()} logs in this period.</p>
       </section>
     );
   }
@@ -62,7 +62,7 @@ export default function TrendChart({ marker, entries, ranges }: Props) {
   const bandTop = range.max !== undefined ? y(range.max) : M.t;
   const bandBottom = range.min !== undefined ? y(range.min) : H - M.b;
 
-  const label = `${info.label} trend, ${points.length} reading${points.length === 1 ? "" : "s"}, latest ${formatValue(marker, vals[vals.length - 1])} ${UNIT}`;
+  const label = `${info.label} trend, ${points.length} log${points.length === 1 ? "" : "s"}, latest ${formatValue(marker, vals[vals.length - 1])} ${UNIT}`;
 
   return (
     <section className="rounded-2xl border border-line bg-card p-5">
@@ -123,8 +123,8 @@ export default function TrendChart({ marker, entries, ranges }: Props) {
           {selStatus ? `. ${STATUS_TEXT[selStatus]}.` : ""}
         </span>
       </p>
-      {marker === "glucose" && <p className="mt-1 text-sm text-muted">Filled dots are fasting readings. Hollow dots are other readings and are not compared with the range.</p>}
-      {points.length > 1 && <p className="mt-1 text-sm text-muted">Tap a dot to see that reading.</p>}
+      {marker === "glucose" && <p className="mt-1 text-sm text-muted">Filled dots are fasting logs. Hollow dots are other logs and are not compared with the range.</p>}
+      {points.length > 1 && <p className="mt-1 text-sm text-muted">Tap a dot to see that log.</p>}
     </section>
   );
 }

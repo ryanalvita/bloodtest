@@ -3,7 +3,7 @@ import { RANGE_OPTIONS, withinRange, type Entry, type RangeKey } from "../../lib
 import { MARKERS } from "../../lib/tracker/units";
 import { DEFAULT_RANGES, type Ranges } from "../../lib/tracker/ranges";
 import { load, save } from "../../lib/tracker/storage";
-import AddReadingForm from "./AddReadingForm";
+import AddLogForm from "./AddLogForm";
 import DataTools from "./DataTools";
 import RangesEditor from "./RangesEditor";
 import History from "./History";
@@ -51,15 +51,15 @@ export default function BloodTestLog() {
     <div className="flex max-w-3xl flex-col gap-8">
       {storageFailed && (
         <p role="alert" className="rounded-xl border border-line-strong bg-card p-4">
-          This browser is not letting the page save data (private mode or full storage), so your readings will be lost when you close the tab.
+          This browser is not letting the page save data (private mode or full storage), so your logs will be lost when you close the tab.
         </p>
       )}
-      <AddReadingForm editing={editing} onSave={saveEntry} onCancel={() => setEditing(null)} />
+      <AddLogForm editing={editing} onSave={saveEntry} onCancel={() => setEditing(null)} />
       <section aria-labelledby="results-title" className="flex flex-col gap-4">
         <h2 id="results-title" className="text-2xl font-bold">
           Your results
         </h2>
-        {entries.length === 0 && <p className="text-muted">Nothing to show yet. Add your first reading above and the graphs fill in.</p>}
+        {entries.length === 0 && <p className="text-muted">Nothing to show yet. Add your first log above and the graphs fill in.</p>}
         <Summary entries={entries} ranges={ranges} />
         <div role="group" aria-label="Period" className="flex flex-wrap gap-2">
           {RANGE_OPTIONS.map((o) => (

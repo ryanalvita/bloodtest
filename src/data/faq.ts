@@ -16,28 +16,28 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "what-is-it",
     q: "What is Blood Test Tracker?",
-    a: "A free tool for keeping a log of the readings from a home finger-prick blood test meter: glucose, cholesterol and uric acid. You type in each reading, and the page shows your latest values, a graph of the trend for each one, and your full history. It runs in your browser and needs no account.",
+    a: "A free tool for keeping a log of the results from a home finger-prick blood test meter: glucose, cholesterol and uric acid. You add a log each time you measure, and the page shows your latest values, a graph of the trend for each one, and your full history. It runs in your browser and needs no account.",
   },
   {
     id: "how-to-log",
-    q: "How do I log a reading?",
+    q: "How do I add a log?",
     a: "Type the number your meter shows into the box for glucose, cholesterol or uric acid, pick when you measured glucose, and press Save. You only need to fill in what you measured. The date and time default to now and you can change them.",
     body: `<ol>
 <li>Type the number your meter shows, in mg/dL. Fill in only what you measured.</li>
-<li>For glucose, tap <strong>Fasting</strong>, <strong>After meal</strong> or <strong>Other</strong>. Only fasting readings are compared with the fasting range.</li>
-<li>Check the date and time (they default to now) and press <strong>Save reading</strong>.</li>
+<li>For glucose, tap <strong>Fasting</strong>, <strong>After meal</strong> or <strong>Other</strong>. Only fasting logs are compared with the fasting range.</li>
+<li>Check the date and time (they default to now) and press <strong>Save log</strong>.</li>
 </ol>
-<p>Your latest values, graphs and history update straight away. To fix a mistake, use <strong>Edit</strong> or <strong>Delete</strong> on the reading in the history.</p>`,
+<p>Your latest values, graphs and history update straight away. To fix a mistake, use <strong>Edit</strong> or <strong>Delete</strong> on the log in the history.</p>`,
   },
   {
     id: "which-meters",
     q: "Which meters does it work with?",
-    a: "Any meter. You type the reading in yourself, so there is nothing to connect or sync. The tool shows values in mg/dL only, which is what many home meters display, so check the unit on your meter.",
+    a: "Any meter. You type the number in yourself, so there is nothing to connect or sync. The tool shows values in mg/dL only, which is what many home meters display, so check the unit on your meter.",
   },
   {
     id: "privacy",
     q: "Is my data private and where is it stored?",
-    a: "Your readings are stored only in your browser, on your device. The page does not send them anywhere, and there is no account or tracking. Because of that, clearing your browser data deletes them, and readings on your phone do not show up on your laptop. Download a CSV copy now and then to keep a backup.",
+    a: "Your logs are stored only in your browser, on your device. The page does not send them anywhere, and there is no account or tracking. Because of that, clearing your browser data deletes them, and logs on your phone do not show up on your laptop. Download a CSV copy now and then to keep a backup.",
   },
   {
     id: "ranges",
@@ -54,19 +54,19 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "accuracy",
     q: "Are home blood test meters accurate?",
-    a: "It depends on the meter and on how you test. Mayo Clinic says some home cholesterol kits can be as accurate as a clinic test if you follow the directions, and that many measure total cholesterol only, with no LDL or HDL. Harvard Health is more cautious and says home results often are not accurate enough to judge your heart risk. Treat readings as a way to see changes over time, and confirm important results with a lab test. This tool records what you type and cannot check your meter.",
+    a: "It depends on the meter and on how you test. Mayo Clinic says some home cholesterol kits can be as accurate as a clinic test if you follow the directions, and that many measure total cholesterol only, with no LDL or HDL. Harvard Health is more cautious and says home results often are not accurate enough to judge your heart risk. Treat your logs as a way to see changes over time, and confirm important results with a lab test. This tool records what you type and cannot check your meter.",
     body: `<p>It depends on the meter and on how you test. <a href="https://www.mayoclinic.org/diseases-conditions/high-blood-cholesterol/expert-answers/cholesterol-test-kits/faq-20057822" target="_blank" rel="noopener">Mayo Clinic</a> says some home cholesterol kits can be as accurate as a clinic test if you follow the directions, and that many measure total cholesterol only, with no LDL or HDL. <a href="https://www.health.harvard.edu/heart-health/cholesterol-testing-at-home-it-may-be-faster-but-is-it-better" target="_blank" rel="noopener">Harvard Health</a> is more cautious and says home results often are not accurate enough to judge your heart risk.</p>
-<p>Treat readings as a way to see changes over time, and confirm important results with a lab test. This tool records what you type and cannot check your meter.</p>`,
+<p>Treat your logs as a way to see changes over time, and confirm important results with a lab test. This tool records what you type and cannot check your meter.</p>`,
   },
   {
     id: "medical-advice",
     q: "Is this medical advice?",
-    a: "No. Blood Test Tracker is a record-keeping tool. It does not diagnose, treat or tell you what a reading means for your health. Talk to a doctor or pharmacist about your results and about any change in how you feel.",
+    a: "No. Blood Test Tracker is a record-keeping tool. It does not diagnose, treat or tell you what a result means for your health. Talk to a doctor or pharmacist about your results and about any change in how you feel.",
   },
   {
     id: "export",
     q: "Can I export or delete my data?",
-    a: "Yes. Under Your data, use Download as CSV to get a spreadsheet file of all readings, or Delete all readings to remove everything from this browser. There is no import, so keep the CSV as a record or backup.",
+    a: "Yes. Under Your data, use Download as CSV to get a spreadsheet file of all logs, or Delete all logs to remove everything from this browser. There is no import, so keep the CSV as a record or backup.",
   },
   {
     id: "feedback",

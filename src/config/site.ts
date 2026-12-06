@@ -6,7 +6,7 @@ export const SITE = {
   url: "https://bloodtest.ryanalvita.com", // no trailing slash
   title: "Blood Test Tracker: Log Glucose, Cholesterol and Uric Acid",
   description:
-    "Free blood test tracker for home readings. Log glucose, cholesterol and uric acid, see trends on a graph, and download your data. No account needed.",
+    "Free blood test tracker for home tests. Log glucose, cholesterol and uric acid, see trends on a graph, and download your data. No account needed.",
 
   // The single number that sets the accent color of the whole site (OKLCH hue, 0 to 360).
   // 317 = purple (portfolio), 250 = blue (Windrose), 155 = green (Bank PDF to Sheet), 25 = red (Blood Test Tracker).
@@ -18,8 +18,8 @@ export const SITE = {
     headlineHighlight: "Blood Test",
     headlineAfter: "",
     subtitle:
-      "Log glucose, cholesterol and uric acid from your home finger-prick meter and see the trend on a graph. Free, no account, your readings stay in your browser.",
-    primaryCta: { label: "Add a reading", href: "#tool" },
+      "Log glucose, cholesterol and uric acid from your home finger-prick meter and see the trend on a graph. Free, no account, your logs stay in your browser.",
+    primaryCta: { label: "Add a log", href: "/log/" },
     secondaryCta: { label: "Read the FAQ", href: "/faq/" },
   },
 
