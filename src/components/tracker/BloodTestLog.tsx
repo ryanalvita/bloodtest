@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
-import type { Entry } from "../../lib/tracker/entries";
+import { RANGE_OPTIONS, withinRange, type Entry, type RangeKey } from "../../lib/tracker/entries";
+import { MARKERS } from "../../lib/tracker/units";
 import { DEFAULT_RANGES, type Ranges } from "../../lib/tracker/ranges";
 import { load, save } from "../../lib/tracker/storage";
 import AddReadingForm from "./AddReadingForm";
+import History from "./History";
+import Summary from "./Summary";
+import TrendChart from "./TrendChart";
 
 export default function BloodTestLog() {
   const [ready, setReady] = useState(false);
@@ -10,6 +14,7 @@ export default function BloodTestLog() {
   const [ranges, setRanges] = useState<Ranges>(DEFAULT_RANGES);
   const [editing, setEditing] = useState<Entry | null>(null);
   const [storageFailed, setStorageFailed] = useState(false);
+  const [period, setPeriod] = useState<RangeKey>("90d");
 
   useEffect(() => {
     const stored = load();
@@ -27,6 +32,16 @@ export default function BloodTestLog() {
     setEditing(null);
   }
 
+  function deleteEntry(id: string) {
+    setEntries((list) => list.filter((e) => e.id !== id));
+    if (editing?.id === id) setEditing(null);
+  }
+
+  function startEdit(entry: Entry) {
+    setEditing(entry);
+    document.getElementById("add-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   // Same height as the loaded form so the page does not jump when the data loads.
   if (!ready) return <div aria-busy="true" className="min-h-[44rem] rounded-2xl border border-line bg-card" />;
 
@@ -38,9 +53,37 @@ export default function BloodTestLog() {
         </p>
       )}
       <AddReadingForm editing={editing} onSave={saveEntry} onCancel={() => setEditing(null)} />
-      <p className="text-muted">
-        {entries.length === 0 ? "No readings yet." : `${entries.length} reading${entries.length === 1 ? "" : "s"} saved in this browser.`}
-      </p>
+      {entries.length === 0 ? (
+        <p className="text-muted">No readings yet. Add your first one above and your results will show up here.</p>
+      ) : (
+        <>
+          <section aria-labelledby="results-title" className="flex flex-col gap-4">
+            <h2 id="results-title" className="text-2xl font-bold">
+              Your results
+            </h2>
+            <Summary entries={entries} ranges={ranges} />
+            <div role="group" aria-label="Period" className="flex flex-wrap gap-2">
+              {RANGE_OPTIONS.map((o) => (
+                <button
+                  key={o.key}
+                  type="button"
+                  aria-pressed={period === o.key}
+                  onClick={() => setPeriod(o.key)}
+                  className={`min-h-11 cursor-pointer rounded-full border px-4 text-base font-medium ${
+                    period === o.key ? "border-accent bg-accent-soft text-ink" : "border-line-strong text-ink hover:bg-card"
+                  }`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+            {MARKERS.map((m) => (
+              <TrendChart key={m} marker={m} entries={withinRange(entries, period, Date.now())} ranges={ranges} />
+            ))}
+          </section>
+          <History entries={entries} onEdit={startEdit} onDelete={deleteEntry} />
+        </>
+      )}
     </div>
   );
 }

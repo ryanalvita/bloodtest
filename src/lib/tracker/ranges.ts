@@ -56,6 +56,15 @@ export function statusFor(
   return "within";
 }
 
+/** Words for a range, for example "under 100" or "100 to under 200". */
+export function describeRange(range: Range): string {
+  const { min, max } = range;
+  if (min !== undefined && max !== undefined) return `${min} to under ${max}`;
+  if (max !== undefined) return `under ${max}`;
+  if (min !== undefined) return `${min} or more`;
+  return "none set";
+}
+
 export const STATUS_TEXT: Record<Status, string> = {
   below: "Below range",
   within: "Within range",
