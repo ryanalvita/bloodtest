@@ -1,0 +1,59 @@
+---
+const tests = [
+  { name: "Glucose", text: "Add it as fasting, after a meal or other. Fasting logs are compared with your fasting range." },
+  { name: "Cholesterol", text: "Total cholesterol, as your home meter shows it, in mg/dL." },
+  { name: "Uric acid", text: "See how it moves compared with a target you can set yourself." },
+];
+const steps = [
+  { title: "Measure", text: "Use your own home finger-prick meter, as you do now." },
+  { title: "Add a log", text: "Type the number in. It takes a few seconds, and it works well on your phone." },
+  { title: "See the trend", text: "Your latest values and a graph for each test, with your range shaded." },
+];
+---
+
+<section class="page pt-6 pb-16" aria-labelledby="tests-title">
+  <h2 id="tests-title" class="mb-6 text-4xl leading-tight font-bold">
+    Three tests, <span class="highlight">one place</span>
+  </h2>
+  <div class="grid gap-4 md:grid-cols-3">
+    {
+      tests.map((t) => (
+        <div class="rounded-2xl border border-line bg-card p-6">
+          <h3 class="text-xl font-bold">{t.name}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{t.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="page pb-16" aria-labelledby="how-title">
+  <h2 id="how-title" class="mb-6 text-4xl leading-tight font-bold">How it <span class="highlight">works</span></h2>
+  <ol class="grid gap-4 md:grid-cols-3">
+    {
+      steps.map((s, i) => (
+        <li class="rounded-2xl border border-line bg-card p-6">
+          <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-accent text-base font-bold text-white">{i + 1}</span>
+          <h3 class="mt-3 text-xl font-bold">{s.title}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="mt-8">
+    <a href="/log/" class="btn btn-primary">Add a log</a>
+  </div>
+</section>
+
+<section class="page pb-16" aria-labelledby="private-title">
+  <div class="max-w-3xl rounded-2xl border border-line bg-card p-6 md:p-8">
+    <h2 id="private-title" class="text-2xl font-bold">Your logs stay in your browser</h2>
+    <p class="mt-3 leading-relaxed text-muted">
+      No account and no tracking. Nothing is sent anywhere, and you can download everything as a CSV file whenever you like.
+    </p>
+    <p class="mt-3 leading-relaxed text-muted">
+      Home meters are less accurate than a lab test, and this tool is not medical advice.
+      <a href="/faq/#accuracy" class="font-semibold">Read more in the FAQ</a>.
+    </p>
+  </div>
+</section>

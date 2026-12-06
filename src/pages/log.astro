@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BloodTestLog from "../components/tracker/BloodTestLog";
+---
+
+<BaseLayout
+  title="Blood Test Log: Add Glucose, Cholesterol and Uric Acid Logs"
+  description="Add a log of your home glucose, cholesterol or uric acid test, see your latest values and trend graphs, and download your history. Free, stored in your browser."
+>
+  <section class="page pt-8 pb-4 md:pt-14">
+    <h1 class="text-4xl leading-[1.08] font-bold md:text-6xl">Your blood test <span class="highlight">log</span></h1>
+    <p class="mt-4 max-w-xl text-lg text-muted">Add a log after each test. Your results and graphs appear below.</p>
+  </section>
+  <section id="tool" class="page pt-4 pb-20">
+    <BloodTestLog client:load />
+  </section>
+</BaseLayout>

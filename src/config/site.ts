@@ -12,6 +12,13 @@ export const SITE = {
   // 317 = purple (portfolio), 250 = blue (Windrose), 155 = green (Bank PDF to Sheet), 25 = red (Blood Test Tracker).
   accentHue: 25,
 
+  // Main navigation, left to right. "More tools" and the theme toggle are added by the header.
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "Log", href: "/log/" },
+    { label: "FAQ", href: "/faq/" },
+  ],
+
   hero: {
     eyebrow: "",
     headlineBefore: "",
