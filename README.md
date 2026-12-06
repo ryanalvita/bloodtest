@@ -1,4 +1,4 @@
-# Blood Test Tracker
+# Blood Test Log
 
 A free web tool to keep a log of home finger-prick blood test results (glucose, total cholesterol, uric acid) and see the trend on a graph. Live at https://bloodtest.ryanalvita.com.
 

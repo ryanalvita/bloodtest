@@ -2,14 +2,14 @@
 // Copy the template, edit this file and src/data/faq.ts, and you are done.
 
 export const SITE = {
-  name: "Blood Test Tracker",
+  name: "Blood Test Log",
   url: "https://bloodtest.ryanalvita.com", // no trailing slash
-  title: "Blood Test Tracker: Log Glucose, Cholesterol and Uric Acid",
+  title: "Blood Test Log: Track Glucose, Cholesterol and Uric Acid",
   description:
-    "Free blood test tracker for home tests. Log glucose, cholesterol and uric acid, see trends on a graph, and download your data. No account needed.",
+    "Free blood test log for home tests. Track glucose, cholesterol and uric acid, see trends on a graph, and download your data. No account needed.",
 
   // The single number that sets the accent color of the whole site (OKLCH hue, 0 to 360).
-  // 317 = purple (portfolio), 250 = blue (Windrose), 155 = green (Bank PDF to Sheet), 25 = red (Blood Test Tracker).
+  // 317 = purple (portfolio), 250 = blue (Windrose), 155 = green (Bank PDF to Sheet), 25 = red (Blood Test Log).
   accentHue: 25,
 
   // Main navigation, left to right. "More tools" and the theme toggle are added by the header.
@@ -56,7 +56,7 @@ export const TOOLS = [
     description: "PDF statements to spreadsheet",
   },
   {
-    name: "Blood Test Tracker",
+    name: "Blood Test Log",
     href: "https://bloodtest.ryanalvita.com",
     description: "Track glucose, cholesterol and uric acid",
   },

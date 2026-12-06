@@ -15,7 +15,7 @@ export interface FAQItem {
 export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "what-is-it",
-    q: "What is Blood Test Tracker?",
+    q: "What is Blood Test Log?",
     a: "A free tool for keeping a log of the results from a home finger-prick blood test meter: glucose, cholesterol and uric acid. You add a log each time you measure, and the page shows your latest values, a graph of the trend for each one, and your full history. It runs in your browser and needs no account.",
   },
   {
@@ -61,7 +61,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "medical-advice",
     q: "Is this medical advice?",
-    a: "No. Blood Test Tracker is a record-keeping tool. It does not diagnose, treat or tell you what a result means for your health. Talk to a doctor or pharmacist about your results and about any change in how you feel.",
+    a: "No. Blood Test Log is a record-keeping tool. It does not diagnose, treat or tell you what a result means for your health. Talk to a doctor or pharmacist about your results and about any change in how you feel.",
   },
   {
     id: "export",
