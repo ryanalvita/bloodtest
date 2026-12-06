@@ -4,15 +4,7 @@ import { formatDateTime, formatShortDate } from "../../lib/tracker/format";
 import { STATUS_TEXT, describeRange, statusFor, type Range, type Ranges } from "../../lib/tracker/ranges";
 import { MARKER_INFO, UNIT, formatValue, type Marker } from "../../lib/tracker/units";
 
-/** Round tick values (for example 80, 100, 120) that cover lo to hi. */
-function niceTicks(lo: number, hi: number): number[] {
-  const raw = (hi - lo) / 3;
-  const steps = [0.2, 0.5, 1, 2, 5, 10, 20, 25, 50, 100];
-  const step = steps.find((s) => s >= raw) ?? 100;
-  const out: number[] = [];
-  for (let v = Math.floor(lo / step) * step; v <= hi + step * 0.001; v += step) out.push(Math.round(v * 100) / 100);
-  return out;
-}
+import { niceTicks } from "../../lib/tracker/ticks";
 
 const M = { l: 48, r: 14, t: 14, b: 30 };
 

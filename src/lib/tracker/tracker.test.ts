@@ -3,6 +3,7 @@ import { DEFAULT_RANGES, cleanRanges, statusFor } from "./ranges";
 import { formatValue, parseNumber, readInput } from "./units";
 import { lastTwo, withinRange, type Entry } from "./entries";
 import { cleanEntries, cleanEntry, toCsv } from "./export";
+import { niceTicks } from "./ticks";
 
 describe("units", () => {
   it("formats with the right number of decimals", () => {
@@ -89,5 +90,23 @@ describe("stored data and csv", () => {
     expect(lines[0]).toBe("Date,Time,Glucose (mg/dL),Glucose context,Cholesterol (mg/dL),Uric acid (mg/dL),Note");
     expect(lines[1]).toBe('2025-01-02,08:30,90,fasting,,,"a ""b"", c"');
     expect(lines[2].startsWith("2025-01-01,07:00")).toBe(true);
+  });
+});
+
+describe("chart ticks", () => {
+  it("covers the whole range with round values", () => {
+    const t = niceTicks(80, 118);
+    expect(t[0]).toBeLessThanOrEqual(80);
+    expect(t[t.length - 1]).toBeGreaterThanOrEqual(118);
+    expect(t).toEqual([80, 100, 120]);
+  });
+  it("handles small ranges such as uric acid", () => {
+    const t = niceTicks(4.8, 7.1);
+    expect(t[0]).toBeLessThanOrEqual(4.8);
+    expect(t[t.length - 1]).toBeGreaterThanOrEqual(7.1);
+  });
+  it("handles a flat range", () => {
+    const t = niceTicks(100, 100);
+    expect(t.length).toBeGreaterThanOrEqual(1);
   });
 });
