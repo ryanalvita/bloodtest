@@ -27,7 +27,7 @@ function Card({ marker, entries, ranges }: { marker: Marker; entries: Entry[]; r
         {formatValue(marker, value)} <span className="text-lg font-medium text-muted">{UNIT}</span>
       </p>
       <p className="text-sm text-muted">{formatDate(latest.ts)}{latest.context && marker === "glucose" ? `, ${latest.context.replace("-", " ")}` : ""}</p>
-      <p className={`mt-3 font-semibold ${status === "within" ? "text-accent-text" : "text-amber-700 dark:text-amber-400"}`}>
+      <p className={`mt-3 font-semibold ${status === "within" ? "text-green-700 dark:text-green-400" : "text-amber-700 dark:text-amber-400"}`}>
         {status ? (
           <>
             <span aria-hidden="true">{STATUS_SYMBOL[status]}</span> {STATUS_TEXT[status]}

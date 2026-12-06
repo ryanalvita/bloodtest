@@ -2,23 +2,23 @@
 // Copy the template, edit this file and src/data/faq.ts, and you are done.
 
 export const SITE = {
-  name: "Blood Test Log",
+  name: "Blood Test Tracker",
   url: "https://bloodtest.ryanalvita.com", // no trailing slash
-  title: "Blood Test Log: Track Glucose, Cholesterol and Uric Acid",
+  title: "Blood Test Tracker: Log Glucose, Cholesterol and Uric Acid",
   description:
-    "Free log for home blood test readings. Track glucose, cholesterol and uric acid, see trends, and export your data. No account, stored in your browser.",
+    "Free blood test tracker for home readings. Log glucose, cholesterol and uric acid, see trends on a graph, and download your data. No account needed.",
 
   // The single number that sets the accent color of the whole site (OKLCH hue, 0 to 360).
-  // 317 = purple (portfolio), 250 = blue (Windrose), 155 = green (Bank PDF to Sheet), 200 = teal (Blood Test Log).
-  accentHue: 200,
+  // 317 = purple (portfolio), 250 = blue (Windrose), 155 = green (Bank PDF to Sheet), 25 = red (Blood Test Tracker).
+  accentHue: 25,
 
   hero: {
     eyebrow: "",
     headlineBefore: "",
-    headlineHighlight: "Blood Test Log",
+    headlineHighlight: "Blood Test",
     headlineAfter: "",
     subtitle:
-      "Log glucose, cholesterol and uric acid from your home finger-prick meter and see the trend. Free, no account, your readings stay in your browser.",
+      "Log glucose, cholesterol and uric acid from your home finger-prick meter and see the trend on a graph. Free, no account, your readings stay in your browser.",
     primaryCta: { label: "Add a reading", href: "#tool" },
     secondaryCta: { label: "Read the FAQ", href: "/faq/" },
   },
@@ -49,9 +49,9 @@ export const TOOLS = [
     description: "PDF statements to spreadsheet",
   },
   {
-    name: "Blood Test Log",
+    name: "Blood Test Tracker",
     href: "https://bloodtest.ryanalvita.com",
-    description: "Log glucose, cholesterol and uric acid",
+    description: "Track glucose, cholesterol and uric acid",
   },
   {
     name: "Pilih SMA",
