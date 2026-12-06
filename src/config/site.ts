@@ -23,7 +23,7 @@ export const SITE = {
     eyebrow: "",
     headlineBefore: "",
     headlineHighlight: "Blood Test",
-    headlineAfter: "",
+    headlineAfter: " Log",
     subtitle:
       "Log glucose, cholesterol and uric acid from your home finger-prick meter and see the trend on a graph. Free, no account, your logs stay in your browser.",
     primaryCta: { label: "Add a log", href: "/log/" },
