@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_RANGES, statusFor } from "./ranges";
+import { DEFAULT_RANGES, cleanRanges, statusFor } from "./ranges";
 import { formatValue, parseNumber, readInput } from "./units";
 import { lastTwo, withinRange, type Entry } from "./entries";
 import { cleanEntries, cleanEntry, toCsv } from "./export";
@@ -39,6 +39,13 @@ describe("ranges", () => {
     expect(statusFor("glucose", 130, DEFAULT_RANGES, "fasting")).toBe("above");
     expect(statusFor("glucose", 130, DEFAULT_RANGES, "after-meal")).toBeNull();
     expect(statusFor("glucose", 130, DEFAULT_RANGES)).toBeNull();
+  });
+  it("reads stored ranges and falls back to defaults for bad ones", () => {
+    expect(cleanRanges(null)).toEqual(DEFAULT_RANGES);
+    const r = cleanRanges({ glucose: { min: 70, max: 99 }, cholesterol: { min: 300, max: 200 }, uricAcid: { max: "x" } });
+    expect(r.glucose).toEqual({ min: 70, max: 99 });
+    expect(r.cholesterol).toEqual(DEFAULT_RANGES.cholesterol);
+    expect(r.uricAcid).toEqual(DEFAULT_RANGES.uricAcid);
   });
   it("supports a lower limit", () => {
     expect(statusFor("cholesterol", 90, { ...DEFAULT_RANGES, cholesterol: { min: 100, max: 200 } })).toBe("below");

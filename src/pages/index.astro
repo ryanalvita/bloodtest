@@ -1,22 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import ToolShell from "../components/ToolShell.astro";
 import FAQSection from "../components/FAQSection.astro";
+import BloodTestLog from "../components/tracker/BloodTestLog";
 import { webAppJsonLd } from "../lib/seo";
 ---
 
 <BaseLayout jsonLd={[webAppJsonLd()]}>
   <Hero />
-  <ToolShell>
-    <Fragment slot="controls">
-      <p class="text-muted">Put your inputs here (selects, number fields, file upload).</p>
-      <button type="button" class="btn btn-primary">Run</button>
-    </Fragment>
-    <Fragment slot="result">
-      <div class="grid size-72 place-items-center rounded-full border border-dashed border-line-strong text-muted">Result</div>
-    </Fragment>
-    <Fragment slot="caption">A short line describing the result</Fragment>
-  </ToolShell>
+  <section id="tool" class="page pt-4 pb-20">
+    <BloodTestLog client:load />
+  </section>
   <FAQSection />
 </BaseLayout>

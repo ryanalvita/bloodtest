@@ -61,3 +61,21 @@ export const STATUS_TEXT: Record<Status, string> = {
   within: "Within range",
   above: "Above range",
 };
+
+/** Read stored ranges. Anything missing or invalid falls back to the default for that marker. */
+export function cleanRanges(raw: unknown): Ranges {
+  const out: Ranges = { glucose: { ...DEFAULT_RANGES.glucose }, cholesterol: { ...DEFAULT_RANGES.cholesterol }, uricAcid: { ...DEFAULT_RANGES.uricAcid } };
+  if (typeof raw !== "object" || raw === null) return out;
+  for (const m of Object.keys(out) as Marker[]) {
+    const r = (raw as Record<string, unknown>)[m];
+    if (typeof r !== "object" || r === null) continue;
+    const { min, max } = r as { min?: unknown; max?: unknown };
+    const ok = (v: unknown) => v === undefined || (typeof v === "number" && Number.isFinite(v) && v > 0);
+    if (!ok(min) || !ok(max)) continue;
+    if (typeof min === "number" && typeof max === "number" && min >= max) continue;
+    out[m] = {};
+    if (typeof min === "number") out[m].min = min;
+    if (typeof max === "number") out[m].max = max;
+  }
+  return out;
+}
