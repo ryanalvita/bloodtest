@@ -5,13 +5,15 @@ import BloodTestLog from "../components/tracker/BloodTestLog";
 
 <BaseLayout
   title="Add a Blood Test Log: Glucose, Cholesterol, Uric Acid"
-  description="Add a log of your home glucose, cholesterol or uric acid test, see your latest values and trend graphs, and download your history. Free, stored in your browser."
+  description="Add a log of your home glucose, cholesterol or uric acid test, see your latest values and trend graphs, and download your history. Free, saved to your Google account."
 >
   <section class="page pt-8 pb-4 md:pt-14">
     <h1 class="text-4xl leading-[1.08] font-bold md:text-6xl">Your blood test <span class="highlight">log</span></h1>
     <p class="mt-4 max-w-xl text-lg text-muted">Add a log after each test. Your results and graphs appear below.</p>
   </section>
   <section id="tool" class="page pt-4 pb-20">
-    <BloodTestLog client:load />
+    <BloodTestLog client:only="react">
+      <div slot="fallback" aria-busy="true" class="min-h-[44rem] rounded-2xl border border-line bg-card"></div>
+    </BloodTestLog>
   </section>
 </BaseLayout>

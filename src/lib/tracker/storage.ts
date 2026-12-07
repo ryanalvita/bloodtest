@@ -2,30 +2,14 @@ import { cleanEntries } from "./export";
 import { DEFAULT_RANGES, cleanRanges, type Ranges } from "./ranges";
 import type { Entry } from "./entries";
 
-const KEY = "bloodtest:v1";
-
 export interface Stored {
   entries: Entry[];
   ranges: Ranges;
 }
 
-export function load(): Stored {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return { entries: [], ranges: DEFAULT_RANGES };
-    const data = JSON.parse(raw) as { entries?: unknown; ranges?: unknown };
-    return { entries: cleanEntries(data.entries), ranges: cleanRanges(data.ranges) };
-  } catch {
-    return { entries: [], ranges: DEFAULT_RANGES };
-  }
-}
-
-/** Returns false when the browser refuses to store the data (private mode, storage full). */
-export function save(stored: Stored): boolean {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(stored));
-    return true;
-  } catch {
-    return false;
-  }
+/** The account's data, cleaned. A new account (no data yet) starts with no logs and the default ranges. */
+export function fromCloud(data: unknown): Stored {
+  if (!data) return { entries: [], ranges: DEFAULT_RANGES };
+  const d = data as { entries?: unknown; ranges?: unknown };
+  return { entries: cleanEntries(d.entries), ranges: cleanRanges(d.ranges) };
 }

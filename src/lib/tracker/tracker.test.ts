@@ -4,6 +4,7 @@ import { formatValue, parseNumber, readInput } from "./units";
 import { lastTwo, withinRange, type Entry } from "./entries";
 import { cleanEntries, cleanEntry, toCsv } from "./export";
 import { niceTicks } from "./ticks";
+import { fromCloud } from "./storage";
 
 describe("units", () => {
   it("formats with the right number of decimals", () => {
@@ -108,5 +109,19 @@ describe("chart ticks", () => {
   it("handles a flat range", () => {
     const t = niceTicks(100, 100);
     expect(t.length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe("fromCloud", () => {
+  it("starts empty with default ranges for a new account", () => {
+    expect(fromCloud(null)).toEqual({ entries: [], ranges: DEFAULT_RANGES });
+    expect(fromCloud(undefined)).toEqual({ entries: [], ranges: DEFAULT_RANGES });
+  });
+  it("keeps valid logs and ranges and drops bad data", () => {
+    const good = { id: "a", ts: Date.UTC(2026, 0, 2, 8), glucose: 95 };
+    const out = fromCloud({ entries: [good, { id: 5 }, "x"], ranges: { glucose: "nope" }, updatedAt: {} });
+    expect(out.entries).toHaveLength(1);
+    expect(out.entries[0]).toMatchObject(good);
+    expect(out.ranges).toEqual(cleanRanges({ glucose: "nope" }));
   });
 });
