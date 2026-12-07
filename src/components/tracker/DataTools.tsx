@@ -26,7 +26,7 @@ export default function DataTools({ entries, onDeleteAll }: Props) {
         Your data
       </h2>
       <p className="mt-2 text-muted">
-        Logs are saved only in this browser on this device. Clearing the browser data deletes them, so download a copy now and then.
+        Logs are saved in your account, so they show up on any device you sign in on. Download a copy now and then to keep your own backup.
       </p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={download} disabled={entries.length === 0} className="btn btn-primary min-h-12 flex-1 disabled:opacity-40">

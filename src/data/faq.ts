@@ -16,7 +16,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "what-is-it",
     q: "What is Blood Test Log?",
-    a: "A free tool for keeping a log of the results from a home finger-prick blood test meter: glucose, cholesterol and uric acid. You add a log each time you measure, and the page shows your latest values, a graph of the trend for each one, and your full history. It runs in your browser and needs no account.",
+    a: "A free tool for keeping a log of the results from a home finger-prick blood test meter: glucose, cholesterol and uric acid. You add a log each time you measure, and the page shows your latest values, a graph of the trend for each one, and your full history. You sign in with your Google account, so your logs are kept for you and show up on any device.",
   },
   {
     id: "how-to-log",
@@ -37,7 +37,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "privacy",
     q: "Is my data private and where is it stored?",
-    a: "Your logs are stored only in your browser, on your device. The page does not send them anywhere, and there is no account or tracking. Because of that, clearing your browser data deletes them, and logs on your phone do not show up on your laptop. Download a CSV copy now and then to keep a backup.",
+    a: "Your logs are stored in your account in Google Firebase, the database the page uses. Only you can read them: you sign in with Google, and the database refuses anyone else. The page has no ads or tracking, and your logs are not shared with anyone. Download a CSV copy now and then to keep your own backup.",
   },
   {
     id: "ranges",
@@ -66,7 +66,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "export",
     q: "Can I export or delete my data?",
-    a: "Yes. Under Your data, use Download as CSV to get a spreadsheet file of all logs, or Delete all logs to remove everything from this browser. There is no import, so keep the CSV as a record or backup.",
+    a: "Yes. Under Your data, use Download as CSV to get a spreadsheet file of all logs, or Delete all logs to remove everything from your account. There is no import, so keep the CSV as a record or backup.",
   },
   {
     id: "feedback",
