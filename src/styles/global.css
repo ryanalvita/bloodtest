@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant signed-in (&:where(.signed-in, .signed-in *));
 
 /* Utilities such as bg-accent, text-muted, border-line come from these. */
 @theme inline {

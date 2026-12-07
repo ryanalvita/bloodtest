@@ -65,6 +65,8 @@ const ogImage = new URL("/og-image.png", SITE.url).href;
           var saved = localStorage.getItem("theme");
           var dark = saved === "dark";
           document.documentElement.classList.toggle("dark", dark);
+          // Set by src/lib/account.ts, so the header shows Sign in or Sign out before Firebase loads.
+          document.documentElement.classList.toggle("signed-in", localStorage.getItem("signedIn") === "1");
         } catch (e) {}
       })();
     </script>
