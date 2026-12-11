@@ -61,6 +61,11 @@ export const TOOLS = [
     description: "Track glucose, cholesterol and uric acid",
   },
   {
+    name: "Appendix",
+    href: "https://appendix.ryanalvita.com",
+    description: "Images to a captioned MS Word appendix",
+  },
+  {
     name: "Pilih SMA",
     href: "https://pilihsma.ryanalvita.com",
     description: "Explore and compare SMA data",
