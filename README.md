@@ -20,6 +20,14 @@ npm run build
 npm run verify -- --forbid "Blood Test Log"   # checks dist/ (SEO, JSON-LD, sitemap, em dashes)
 ```
 
+### Develop without Google
+
+```
+PUBLIC_DEV_USER=1 npm run dev
+```
+
+"Sign in with Google" then signs in a fake user at once, and the data is kept in this browser's `localStorage` (keys `dev:*`, cleared by deleting site data). It does not use Firebase, so `firestore.rules` and the real saving are not tested. It only works in `npm run dev`, never in a build.
+
 The logic lives in `src/lib/tracker/` and the interface in `src/components/tracker/`.
 
 ## Not medical advice
