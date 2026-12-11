@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { hasAnyValue, makeId, type Entry } from "../../lib/tracker/entries";
+import TimeField from "./TimeField";
 import type { Context } from "../../lib/tracker/ranges";
 import { MARKERS, MARKER_INFO, UNIT, formatValue, readInput, type Marker } from "../../lib/tracker/units";
 
@@ -10,7 +11,7 @@ const CONTEXTS: { value: Context; label: string }[] = [
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
-/** Value for <input type="datetime-local">, in the person's local time. */
+/** "YYYY-MM-DDTHH:mm" in the person's local time. */
 const toLocalInput = (ts: number) => {
   const d = new Date(ts);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -158,14 +159,17 @@ export default function AddLogForm({ editing, onSave, onCancel }: Props) {
           <label htmlFor="f-when" className="mb-1.5 block text-base font-semibold">
             Date and time
           </label>
-          <input
-            id="f-when"
-            type="datetime-local"
-            value={when}
-            onChange={(e) => setWhen(e.target.value)}
-            aria-invalid={errors.when ? true : undefined}
-            className="h-14 w-full rounded-xl border border-line-strong bg-bg px-4 text-base text-ink focus:outline-none focus:ring-2 focus:ring-accent"
-          />
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              id="f-when"
+              type="date"
+              value={when.slice(0, 10)}
+              onChange={(e) => setWhen(`${e.target.value}T${when.slice(11, 16)}`)}
+              aria-invalid={errors.when ? true : undefined}
+              className="h-14 w-full min-w-0 rounded-xl border border-line-strong bg-bg px-4 text-base text-ink focus:outline-none focus:ring-2 focus:ring-accent sm:flex-1"
+            />
+            <TimeField label="Time" value={when.slice(11, 16)} onChange={(t) => setWhen(`${when.slice(0, 10)}T${t}`)} className="sm:flex-1" />
+          </div>
           {errors.when && (
             <p role="alert" className="mt-1.5 text-red-700 dark:text-red-400">
               {errors.when}
