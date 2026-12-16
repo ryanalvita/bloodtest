@@ -1,6 +1,6 @@
 # Blood Test Log
 
-A free web tool to keep a log of home finger-prick blood test results (glucose, total cholesterol, uric acid) and see the trend on a graph. Live at https://bloodtest.ryanalvita.com.
+A free web tool to keep a log of home finger-prick blood test results (glucose, total cholesterol, uric acid) and see the trend on a graph. Live at https://bloodtest.trixig.com.
 
 - Mobile first: large fields, numeric keypad, one tap to save.
 - Users sign in with Google (Firebase Auth). Logs are stored per user in Firestore at `users/{uid}/sites/bloodtest`; `firestore.rules` lets each user read and write only their own data. No analytics.
