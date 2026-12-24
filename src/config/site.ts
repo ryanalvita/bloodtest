@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: "Blood Test Log",
-  url: "https://bloodtest.trixig.com", // no trailing slash
+  url: "https://bloodtest.ryanalvita.com", // no trailing slash
   title: "Blood Test Log: Track Glucose, Cholesterol and Uric Acid",
   description:
     "Free blood test log for home tests. Track glucose, cholesterol and uric acid, see trends on a graph, and download your data. Sign in with Google.",
